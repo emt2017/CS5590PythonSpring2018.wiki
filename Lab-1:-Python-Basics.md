@@ -1,4 +1,4 @@
-Welcome to the CS5590PythonSpring2018 wiki!
+# Welcome to the CS5590PythonSpring2018 wiki!
 
 <p>**Q.1** For any web application login, the user password needto be validated against database rules. For My UMKC web application following are the criteria for valid password:</p>
 <ol>
