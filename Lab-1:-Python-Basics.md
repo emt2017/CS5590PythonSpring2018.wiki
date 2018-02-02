@@ -10,6 +10,8 @@
 <br>
 Screenshots:
 
+![](https://github.com/emt2017/CS5590PythonSpring2018/blob/master/Lab1PythonPictures/Capture1Q1.PNG)
+<br>
 ![](https://github.com/emt2017/CS5590PythonSpring2018/blob/master/Lab1PythonPictures/Q1-1.png)
 <br>
 ![](https://github.com/emt2017/CS5590PythonSpring2018/blob/master/Lab1PythonPictures/Q1-2.png)
