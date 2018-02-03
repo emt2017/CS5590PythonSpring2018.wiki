@@ -173,7 +173,7 @@ while passwordCheck:
 
 <hr>
 
-<p>**Q.2** Write a Python function that accepts a sentence of words from user and display the following:</p>
+<p>**Q.2** Write a Python function that accepts a string of words from user and display the following:</p>
 <ol>
 <li>Middle word</li>
 <li>Longest word in the sentence</li>
