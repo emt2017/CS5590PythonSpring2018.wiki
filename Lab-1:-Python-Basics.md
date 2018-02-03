@@ -188,7 +188,7 @@ Screenshots:
 <br>
 Code link: [Python Question 2 Code](https://github.com/emt2017/CS5590PythonSpring2018/blob/master/Lab1Python/Question2.py)
 
-<b>Code that was Run:</b>
+<b>Code that was run:</b>
 ```
 '''Import Libraries'''
 import string
@@ -242,7 +242,7 @@ Screenshots:
 
 Code link: [Python Question 3 Code](https://github.com/emt2017/CS5590PythonSpring2018/blob/master/Lab1Python/Question3.py)
 
-<b>Code that was run</b>
+<b>Code that was run:</b>
 ```
 def tripletSums(numArray):
 #for input compare all
@@ -276,3 +276,32 @@ Screenshots:
 <br>
 
 Code link: [Python Question 4 Code](https://github.com/emt2017/CS5590PythonSpring2018/blob/master/Lab1Python/Question4.py)
+
+<b>Code that was run:</b>
+```
+def sepLists(list1, list2):
+    bothClasses = []
+    eitherOr = []
+    for i in range(0,len(list1)):
+        for j in range(0,len(list2)):
+            if list1[i] == list2[j]:
+                bothClasses.append(list1[i])
+            else:
+                if list1[i] not in eitherOr:
+                    eitherOr.append(list1[i])
+                if list2[j] not in eitherOr:
+                    eitherOr.append(list2[j])
+
+#remove students who are in both classes from eitherOr
+    for i in range(0, len(bothClasses)):
+                eitherOr.remove(bothClasses[i])
+#Print lists
+    print('Students in both classes:', bothClasses)
+    print('Students in either Python or Web Application:', eitherOr)
+
+Python = ['Mr.Pickles','Jeff','Jennifer','Brian']
+
+Web_Application = ['Mr.Pickles','What','TestSubject','Brian','hehexd']
+
+sepLists(Python, Web_Application)
+```
