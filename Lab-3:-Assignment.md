@@ -5,10 +5,9 @@
 <br>
 
 Screenshots:
-![](https://github.com/emt2017/CS5590PythonSpring2018/blob/master/Lab3PythonPictures/1.png)
+![](https://github.com/emt2017/CS5590PythonSpring2018/blob/master/Lab3PythonPicures/1.png)
 <br>
-![](https://github.com/emt2017/CS5590PythonSpring2018/blob/master/Lab3PythonPictures/1.png)
-<br>
+
 
 Code link: [Python Question 1 Code](https://github.com/emt2017/CS5590PythonSpring2018/blob/master/PythonLab2/Question1.py)
 <br>
