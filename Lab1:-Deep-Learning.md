@@ -1,4 +1,4 @@
-# Lab 2: Assignment
+# Lab 1: Deep Learning
 
 <b>Objective:</b> There is one objective:
 	The project is to implement the logistic regression with a data set that was not used in class. Change the hyperparameters and show the graph in TensorBoard with the best parameters. Compare the results and talk about what happened when the hyperparameters were increased or decreased.
@@ -76,10 +76,9 @@ Theoretically as the number of epochs increases the accuracy should also increas
 
 <b>Limitation: </b>There aren’t really any limitations besides the limitations that come with using logistic regression. The code could be altered to loop through thousands of times to find the best model, however I only used a handle of different samples, so it wouldn’t take a tremendous amount of time. I could not find anything that went above 92.5% accuracy after iterating through at least 20 different parameter configurations, so I feel like it’s a safe bet that even if I did take the time to loop through a million different configurations it would be a very minimal improvement.
 
+<b>TensorBoard:</b>
 
-<b>Screenshots:</b>
-
-![](https://github.com/emt2017/CS5590PythonSpring2018/blob/master/Lab2PythonPictures/img1.png)
+![](https://github.com/emt2017/CS5590PythonSpring2018/blob/master/1.png)
 <br>
 
 Code link: [Python Code](https://github.com/emt2017/CS5590PythonSpring2018/blob/master/Lab1DL/Question2.py)
@@ -164,3 +163,9 @@ with open('scratch1', 'w') as f:
                 + str(learn_rate) + '\n    batch_siz = ' + str(batch_siz)
                 + '\n    epoch = ' + str(epoch) + '\n')
 ```
+
+## References
+
+[1] 	C. Huyen, "https://web.stanford.edu/class/cs20si/2017/lectures/notes_03.pdf," 2017. [Online]. Available: https://web.stanford.edu/class/cs20si/2017/lectures/notes_03.pdf. [Accessed 6 4 2018].
+
+
