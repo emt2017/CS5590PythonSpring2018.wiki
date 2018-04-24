@@ -359,6 +359,8 @@ with tf.Graph().as_default():
 © 2018 GitHub, Inc.
 ```
 
+***
+
 text_cnn.py
 ``` 
 import tensorflow as tf
@@ -447,6 +449,10 @@ class TextCNN(object):
             self.accuracy = tf.reduce_mean(tf.cast(correct_predictions, "float"), name="accuracy")
 
 ```
+
+***
+
+
 data_helpers.py
 ```
 import numpy as np
