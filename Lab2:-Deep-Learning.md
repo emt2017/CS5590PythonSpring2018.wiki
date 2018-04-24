@@ -1,4 +1,4 @@
-# Lab 1: Deep Learning
+# Lab 2: Deep Learning
 
 <b>Objective:</b> The project is to implement Text classification on the Reuters newswire dataset using convolutional neural networks (CNN) with at least five classes and then implement the results into a TensorBoard graph. Afterwards, the parameters such as the learning rate are changed and compare the results.
 <br>
