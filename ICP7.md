@@ -1,5 +1,5 @@
 # ICP 7
-[Link to Source Code:](https://github.com/emt2017/CS5590WebSpring2018/tree/master/Lab2Mobile)
+
 ## Part 1:
 
 <p>
@@ -13,91 +13,272 @@
 <b>End Outputs: </b>
 </p>
 
+**Running CartPole without DQN:**
+
+<p>
+Running CartPole without the DQN made the pole just drop and move straight to the side. There was no learning, and the robot failed completely.
+</p>
+
+![](https://github.com/emt2017/CS5590PythonSpring2018/blob/master/pythonlastICPIMG/2.png)
+<br>
+
+**Code Ran:**
+[Link to Source Code:](https://github.com/emt2017/CS5590PythonSpring2018/blob/master/DeepLearning_Lesson7_SourceCode/ICP71.py)
+
+```
+# -*- coding: utf-8 -*-
+import random
+import gym
+import numpy as np
+from collections import deque
+from keras.models import Sequential
+from keras.layers import Dense
+from keras.optimizers import Adam
+
+env = gym.make('CartPole-v0')
+env.reset()
+for _ in range(1000):
+    env.render()
+    env.step(env.action_space.sample())
+```
+
+***
+
 **Running CartPole with DQN:**
+<p>This picture shows the computer balancing the pole.</p>
 
 ![](https://github.com/emt2017/CS5590PythonSpring2018/blob/master/pythonlastICPIMG/1.png)
 <br>
 
+<b>Results after 1000 episodes:</b>
+<p>The results were very promising and the computer frequently hit the score 499. After mulitple high scores I noticed the that the computer would suddenly get a very bad score in the range of 100s and it seemed like the computer was trying different methods of balancing the pole and then it would start doing good again.</p>
+
+![](https://github.com/emt2017/CS5590PythonSpring2018/blob/master/pythonlastICPIMG/4.png)
+<br>
+
 **Code Ran:**
+[Link to Source Code:](https://github.com/emt2017/CS5590PythonSpring2018/blob/master/DeepLearning_Lesson7_SourceCode/dqn.py)
+
+```
+# -*- coding: utf-8 -*-
+import random
+import gym
+import numpy as np
+from collections import deque
+from keras.models import Sequential
+from keras.layers import Dense
+from keras.optimizers import Adam
+
+EPISODES = 1000
+
+
+class DQNAgent:
+    def __init__(self, state_size, action_size):
+        self.state_size = state_size
+        self.action_size = action_size
+        self.memory = deque(maxlen=2000)
+        self.gamma = 0.95    # discount rate
+        self.epsilon = 1.0  # exploration rate
+        self.epsilon_min = 0.01
+        self.epsilon_decay = 0.995
+        self.learning_rate = 0.001
+        self.model = self._build_model()
+
+    def _build_model(self):
+        # Neural Net for Deep-Q learning Model
+        model = Sequential()
+        model.add(Dense(24, input_dim=self.state_size, activation='relu'))
+        model.add(Dense(24, activation='relu'))
+        model.add(Dense(self.action_size, activation='linear'))
+        model.compile(loss='mse',
+                      optimizer=Adam(lr=self.learning_rate))
+        return model
+
+    def remember(self, state, action, reward, next_state, done):
+        self.memory.append((state, action, reward, next_state, done))
+
+    def act(self, state):
+        if np.random.rand() <= self.epsilon:
+            return random.randrange(self.action_size)
+        act_values = self.model.predict(state)
+        return np.argmax(act_values[0])  # returns action
+
+    def replay(self, batch_size):
+        minibatch = random.sample(self.memory, batch_size)
+        for state, action, reward, next_state, done in minibatch:
+            target = reward
+            if not done:
+                target = (reward + self.gamma *
+                          np.amax(self.model.predict(next_state)[0]))
+            target_f = self.model.predict(state)
+            target_f[0][action] = target
+            self.model.fit(state, target_f, epochs=1, verbose=0)
+        if self.epsilon > self.epsilon_min:
+            self.epsilon *= self.epsilon_decay
+
+    def load(self, name):
+        self.model.load_weights(name)
+
+    def save(self, name):
+        self.model.save_weights(name)
+
+
+if __name__ == "__main__":
+    env = gym.make('CartPole-v1') #MountainCar-v0
+    state_size = env.observation_space.shape[0]
+    action_size = env.action_space.n
+    agent = DQNAgent(state_size, action_size)
+    # agent.load("./save/cartpole-dqn.h5")
+    done = False
+    batch_size = 32
+
+    for e in range(EPISODES):
+        state = env.reset()
+        state = np.reshape(state, [1, state_size])
+        for time in range(500):
+            env.render()
+            action = agent.act(state)
+            next_state, reward, done, _ = env.step(action)
+            reward = reward if not done else -10
+            next_state = np.reshape(next_state, [1, state_size])
+            agent.remember(state, action, reward, next_state, done)
+            state = next_state
+            if done:
+                print("episode: {}/{}, score: {}, e: {:.2}"
+                      .format(e, EPISODES, time, agent.epsilon))
+                break
+        if len(agent.memory) > batch_size:
+            agent.replay(batch_size)
+        # if e % 10 == 0:
+        #     agent.save("./save/cartpole-dqn.h5")
+```
 
 ***
-
-<p>
-When the start count button is pressed and the phone is shaken then the step count is increased. When the stop count button is pressed then the steps stop being counted and the step count stays the same.
-</p>
-
-![](https://github.com/emt2017/CS5590WebSpring2018/blob/master/Lab2MobilePics/2.png)
-<br>
-
-***
-
-<b>Step by Step Explanation:</b> I will only post the java code here because the xml is self-explanatory, and it is demonstrated through the pictures.
-
-<b>Step 1: The comments clearly explain what the code does already. The sensor used to detect the step count is the accelerometer in the phone.
-
-![](https://github.com/emt2017/CS5590WebSpring2018/blob/master/Lab2MobilePics/3.png)
-<br>
-
-<b>Step 2: googlehomepage.java:</b> These two listeners listen for the start button and stop button to be clicked if the start button is clicked it reinitializes the number of steps and listens for the sensor and when detected increases the number of steps displayed on the textview. When the stop button is pressed it stops listening to the sensor. 
-<b>HomePage.java:</b> The homepage is its separate page with separate logout function for the app specific for people who used the manual sign up for their sign in. And I will not post it because it’s an exact copy of the googlehomepage, but without the google logout information.
-
-![](https://github.com/emt2017/CS5590WebSpring2018/blob/master/Lab2MobilePics/4.png)
-<br>
-
-<b>Step 3: If the accelerometer is sensed then update the accelerometer. When step is called then it increased the step count and displays it onto the screen when stepListener is detected. The remaining Java files were unchanged, so I will not explain them.
-
-![](https://github.com/emt2017/CS5590WebSpring2018/blob/master/Lab2MobilePics/5.png)
-<br>
-
-***
-
 
 ## Part 2:
 
 <p>
-<b>Defining Problem:</b> Create an android app that can recognize a face and tell the user if the eyes are open and if the face is smiling. Make “interesting” views.
-
-<b>End Outputs: </b>This is the main page, that lets the user go to picture face recognition, or track faces with video recognition.
-</p>
-
-![](https://github.com/emt2017/CS5590WebSpring2018/blob/master/Lab2MobilePics/6.png)
+<b>Defining Problem:</b>
 <br>
 
-***
+ * 2.Try the same code with another game like MountainCar-v0(how the scores change? You should be able to analysis the score)
+
+<b>End Outputs: </b>
+</p>
+
+**Running MountainCar with DQN:**
 
 <p>
-When photo demo is clicked the user is taken to this page. I could not get a volunteer to test run this on their phone, so I’m not sure if it works correctly, but I believe it does. The home button works correclty and so does the photo demo button activating the activity. I believe the face dection works, but I am not sure if the text view works. Again because I could not find someone willing to test it. 
+This picture shows the computer failing at completing the MountainCar game.
 </p>
 
-![](https://github.com/emt2017/CS5590WebSpring2018/blob/master/Lab2MobilePics/7.png)
+![](https://github.com/emt2017/CS5590PythonSpring2018/blob/master/pythonlastICPIMG/3.png)
 <br>
 
-***
+**Results after 1000 episodes:**
 
-When the Face tracker button is pressed the user is taken to a page like this where it tracks faces using the video camera on the phone, and displays if the face is happy and which eyes are open and closed. This is an example of a happy face with almost closed eyes using the app.
+<p>
+The computer hit a score of 199 almost every time and didn't seem to learn the game. The computer also never successfully completed the game.
+</p>
 
-![](https://github.com/emt2017/CS5590WebSpring2018/blob/master/Lab2MobilePics/8.png)
+![](https://github.com/emt2017/CS5590PythonSpring2018/blob/master/pythonlastICPIMG/5.png)
 <br>
 
-***
+**Code Ran:**
+[Link to Source Code:](https://github.com/emt2017/CS5590PythonSpring2018/blob/master/DeepLearning_Lesson7_SourceCode/dqn.py)
 
-This is the app tracking a face that is not smiling, with the eyes open. The screen shots were taken on the volunteers phone.
+```
+# -*- coding: utf-8 -*-
+import random
+import gym
+import numpy as np
+from collections import deque
+from keras.models import Sequential
+from keras.layers import Dense
+from keras.optimizers import Adam
 
-![](https://github.com/emt2017/CS5590WebSpring2018/blob/master/Lab2MobilePics/9.png)
-<br>
+EPISODES = 1000
 
-***
 
-<b>Step by Step Explanation:</b> I will only post the java code here because the xml is self-explanatory, and it is demonstrated through the pictures. I will only explain the code I changed since there are nine java file, which were modified from the google face detection api.
+class DQNAgent:
+    def __init__(self, state_size, action_size):
+        self.state_size = state_size
+        self.action_size = action_size
+        self.memory = deque(maxlen=2000)
+        self.gamma = 0.95    # discount rate
+        self.epsilon = 1.0  # exploration rate
+        self.epsilon_min = 0.01
+        self.epsilon_decay = 0.995
+        self.learning_rate = 0.001
+        self.model = self._build_model()
 
-<b>Step 1: The mainActivity code just has buttons and listeners. When the buttons are clicked a new intent is created and it starts the corresponding activitys “photoDemo” and “FaceTrack”. 
+    def _build_model(self):
+        # Neural Net for Deep-Q learning Model
+        model = Sequential()
+        model.add(Dense(24, input_dim=self.state_size, activation='relu'))
+        model.add(Dense(24, activation='relu'))
+        model.add(Dense(self.action_size, activation='linear'))
+        model.compile(loss='mse',
+                      optimizer=Adam(lr=self.learning_rate))
+        return model
 
-![](https://github.com/emt2017/CS5590WebSpring2018/blob/master/Lab2MobilePics/10.png)
-<br>
+    def remember(self, state, action, reward, next_state, done):
+        self.memory.append((state, action, reward, next_state, done))
 
-<b>Step 2:</b> In the photoDemo I used this code to determine if the smile, and eye opening probability was high enough to say the face had the eyes open and if they were smiling. The yes or no would then be displayed to the textView. Smile gets the smiling probability, leftOpen and rightOpen get the open eye probability for the corresponding eyes. If both eyes are open then the eyes are determined to be open.
+    def act(self, state):
+        if np.random.rand() <= self.epsilon:
+            return random.randrange(self.action_size)
+        act_values = self.model.predict(state)
+        return np.argmax(act_values[0])  # returns action
 
-![](https://github.com/emt2017/CS5590WebSpring2018/blob/master/Lab2MobilePics/11.png)
-<br>
+    def replay(self, batch_size):
+        minibatch = random.sample(self.memory, batch_size)
+        for state, action, reward, next_state, done in minibatch:
+            target = reward
+            if not done:
+                target = (reward + self.gamma *
+                          np.amax(self.model.predict(next_state)[0]))
+            target_f = self.model.predict(state)
+            target_f[0][action] = target
+            self.model.fit(state, target_f, epochs=1, verbose=0)
+        if self.epsilon > self.epsilon_min:
+            self.epsilon *= self.epsilon_decay
+
+    def load(self, name):
+        self.model.load_weights(name)
+
+    def save(self, name):
+        self.model.save_weights(name)
+
+
+if __name__ == "__main__":
+    env = gym.make('MountainCar-v0') #CartPole-v1
+    state_size = env.observation_space.shape[0]
+    action_size = env.action_space.n
+    agent = DQNAgent(state_size, action_size)
+    # agent.load("./save/cartpole-dqn.h5")
+    done = False
+    batch_size = 32
+
+    for e in range(EPISODES):
+        state = env.reset()
+        state = np.reshape(state, [1, state_size])
+        for time in range(500):
+            env.render()
+            action = agent.act(state)
+            next_state, reward, done, _ = env.step(action)
+            reward = reward if not done else -10
+            next_state = np.reshape(next_state, [1, state_size])
+            agent.remember(state, action, reward, next_state, done)
+            state = next_state
+            if done:
+                print("episode: {}/{}, score: {}, e: {:.2}"
+                      .format(e, EPISODES, time, agent.epsilon))
+                break
+        if len(agent.memory) > batch_size:
+            agent.replay(batch_size)
+        # if e % 10 == 0:
+        #     agent.save("./save/cartpole-dqn.h5")
+```
 
 
