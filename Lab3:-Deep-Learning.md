@@ -8,106 +8,76 @@
 <br>
 
 <b>Configuration: </b>
-	1. The CNN was created by organizing the data into multiple classes, creating filters, creating the embedding 
+<br>
+	**1.** The CNN was created by organizing the data into multiple classes, creating filters, creating the embedding 
            layers, using convolution with the maxpool layers and combines the pooled features. The predictions are then 
            calculated after the dropout is added.
-        2. The RNN was created in a separate file.  The LSTM has same process as the RNN with a change of one line.
-        3. The RNN’s started out reading the data from the given text file, builds the dataset, initializes parameters and 
+<br>
+        **2.** The RNN was created in a separate file.  The LSTM has same process as the RNN with a change of one line.
+<br>
+        **3.** The RNN’s started out reading the data from the given text file, builds the dataset, initializes parameters and 
            weights and biases, generates minibatches and calculates the loss and accuracy.
 
-
-
 <b>Input:</b>
-The input data was from the Reuters newswire dataset. The dataset consists of five different types of subjects the news can be classified as, which are exchanges, organizations, people, places, and topics.  Each class contains list of words that are related to the news subjects.
+The input data was from the Reuters newswire dataset. The Reuters dataset consists of five different subjects: exchanges, organizations, people, places, and topics for the CNN and the combine file combines them for both RNN’s.
 
 <b>Output:</b> The output of the program is the accuracy and loss with the CNN parameters.
 
-```
-////Base////
-Accuracy = 0.772727:
-Loss = 77.7423:
-  embedding_dim: 128
+**<p>LSTM Results: </p>**
+
+![](https://github.com/emt2017/CS5590PythonSpring2018/blob/master/Lab3DLImg/1.png)
+<br>
+
+**<p>RNN Results: </p>**
+
+![](https://github.com/emt2017/CS5590PythonSpring2018/blob/master/Lab3DLImg/2.png)
+<br>
+
+**<p>CNN Results: </p>**
+
+![](https://github.com/emt2017/CS5590PythonSpring2018/blob/master/Lab3DLImg/3.png)
+<br>
+
+**Parameters** The best parameters in previous projects
+<br>
+**CNN:**
+  ```
+embedding_dim: 128
   filter_sizes: 2,3,4
   dropout_keep_prob: 0.5
   l2_reg_lambda: 0.0
-  BatchSize = 207
   num_epochs = 200
-
-////change l2_reg/////
-Accuracy = 0.772727:
-Loss = 150.925:
-  embedding_dim: 128
-  filter_sizes: 2,3,4
-  dropout_keep_prob: 0.5
-  l2_reg_lambda: 1.0
-
-Accuracy = 0.772727:
-Loss = 363.072:
-  embedding_dim: 128
-  filter_sizes: 2,3,4
-  dropout_keep_prob: 0.5
-  l2_reg_lambda: 10.0
-
-///Changing Adam Optimizer///
-
-Accuracy = 0.772727:
-Loss = 14414.6:
-  embedding_dim: 128
-  filter_sizes: 2,3,4
-  dropout_keep_prob: 0.5
-  l2_reg_lambda: 0.0
-  Adam Optimizer = 10e-3
-
-Accuracy = 0.772727:
-Loss = 2.0368:
-  embedding_dim: 128
-  filter_sizes: 2,3,4
-  dropout_keep_prob: 0.5
-  l2_reg_lambda: 0.0
-  Adam Optimizer = 1e-10
-
-
-///Change Batch Size///
-Accuracy = 0.772727:
-Loss = 73.9789:
-  embedding_dim: 128
-  filter_sizes: 2,3,4
-  dropout_keep_prob: 0.5
-  l2_reg_lambda: 0.0
-  Batch Size = 50
-
-///Change num_epochs///
-Accuracy = 0.772727:
-Loss = 685.621:
-  embedding_dim: 128
-  filter_sizes: 2,3,4
-  dropout_keep_prob: 0.5
-  l2_reg_lambda: 0.0
-  num_epochs = 1000
-
-Accuracy = 0.772727:
-Loss = 27.571:
-  embedding_dim: 128
-  filter_sizes: 2,3,4
-  dropout_keep_prob: 0.5
-  l2_reg_lambda: 0.0
-  num_epochs = 100
 ```
 
-<b>Discussion of Results: </b>My best set of parameters out of the parameters tried ended up being the standard set, but with 100 epochs. Even though the accuracy was the same we want as close to 0 loss we can get, therefore the set of parameters with an adam optimaizer of 1e-10 ended up being the best with an accuracy of 77% with a loss of two.  
+**RNN and LSTM:**
+ ``` 
+learning_rate = 0.001
+  training_iters = 10000
+  display_step = 1000
+  n_input = 3
+  hidden layers = 512
+```
 
-<b>Changing Learning Rate:</b>
-When the learning rate was increased from 0.00 to 1.0 and 10.0 the accuracy did not improve, but the loss skyrocketed, which made the model worse as we increased it. This is the opposite of what I expected it to do. 
 
-<b>Changing the Batch Size:</b>
-The batch size was decreased from 207 to 50 which decreased the loss by four and the accuracy remained the same meaning that the model was better the lower the batch size was decreased, so the performance/accuracy increase as the batch size got lower.
 
-<b>Changing the number of epochs:</b>
-Usually the number of epochs should increase the performance/accuracy of the neural network, but as the epochs were decreased from 200 to 100 the loss also decreased, but the accuracy stayed the same, therefore the parameters with 100 epochs was a better model than the one with 200 epochs. I feel like this strange event was caused by the small amount of data in the dataset. 
+<b>Discussion of Results: </b>
+<br>
+**CNN vs RNN & LSTM**
+<br>
+CNN ended up doing the best out of RNN and LSTM because the accuracy of CNN ended up being 0.772727, however the loss was 89.946, which is very high. Whereas, both RNN’s had losses between 3.9 and 6 meaning the models may be better than the CNN model because the high loss of the CNN may mean that the model over fitted, and it may get a much lower accuracy on outside data. 
+<br>
+<br>
+**CRNN vs LSTM**
+<br>
+On the other hand the accuracy of the RNN and LSTM were very bad. The RNN accuracy ranged between 10 and 18% and the LSTM ranged between 3 and 11%. The RNN is clearly a superior model for the dataset than the LSTM because not only does it get almost twice as much accuracy, it also has half the loss meaning the RNN does not overfit and it works better. Before running the program I was expecting the LSTM to work better than the RNN but according to this run that is not always the case.
+<br>
+<br>
+**If I had to choose one model out of these three:**
+<br>
+This is not an easy choice because of the high loss on the CNN model. If I had to choose then it would be between the regular RNN and the CNN, but I think I would choose the CNN because I don’t believe the overfitting would make the accuracy lower than 20% like the RNN model is giving. Having the accuracy below 20% means that the RNN model is worse than just randomly choosing meaning it is a completely worthless model, but the CNN model still has some hope of being better than random and can still have some use, so I would have to say CNN created the best model out of the three.
+<br>
 
-<b>Changing Adam Optimizer: </b>When the optimizer was decreased the loss also decreased, which ended up giving the best mode which was an accuracy of 77% and a loss of 2. When the adam optimizer was increased the loss sky rocketed and hit about 14000, which is way too much loss to have in any model.
 
-<b>Limitation: </b>I believe the amount of data may have been a big limitation to the CNN. There are other things that could have been done to use the small amount of data more effectively, such as organizing the data differently or techniques such as bagging to get better results.  I also believe the small amount of data may have capped the accuracy, so things that would normally increase the performance of a network somewhat made it worse by increasing the loss, but with no increase to the accuracy.  The code could be altered to loop through thousands of times to find the best model, however I only used a handle of different samples, so it wouldn’t take a tremendous amount of time.
 
 <b>TensorBoard: 1524527775</b>
 
