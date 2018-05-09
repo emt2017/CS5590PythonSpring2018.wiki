@@ -1,18 +1,20 @@
-# Lab 2: Deep Learning
+# Lab 3: Deep Learning
 
-<b>Objective:</b> The project is to implement Text classification on the Reuters newswire dataset using convolutional neural networks (CNN) with at least five classes and then implement the results into a TensorBoard graph. Afterwards, the parameters such as the learning rate are changed and compare the results.
+<b>Objective:</b> 1.	Use the same model to perform CNN, RNN, and LSTM and compare the results. Which model worked the best for your dataset?
 <br>
 
 <b>Features: </b>
-Creates a CNN with the Reuters newswire dataset.
+ Creates a CNN, RNN, and LSTM with the Reuters newswire dataset.
 <br>
 
 <b>Configuration: </b>
-	Save parameters in an Array, clear the file for the next run, and open the file to start writing
-	Organize the data into five different classes: exchanges, organizations, people, places, and topics
-	Start out by creating the CNN using filter sizes 2,3,4
-	This brings the program to the text_cnn.py file where it creates embedding layers, then creates convolution with maxpool layers for the filter sizes 2,3, and 4, then it combines each pooled feature, and calculates the predictions after adding the dropout.
-	The train program then keeps track of the gradient and sparsity, and trains the summaries of the CNN
+	1. The CNN was created by organizing the data into multiple classes, creating filters, creating the embedding 
+           layers, using convolution with the maxpool layers and combines the pooled features. The predictions are then 
+           calculated after the dropout is added.
+        2. The RNN was created in a separate file.  The LSTM has same process as the RNN with a change of one line.
+        3. The RNN’s started out reading the data from the given text file, builds the dataset, initializes parameters and 
+           weights and biases, generates minibatches and calculates the loss and accuracy.
+
 
 
 <b>Input:</b>
