@@ -1,5 +1,9 @@
 # Lab 3: Deep Learning
+<br>
 
+Code link: [Python Code](https://github.com/emt2017/CS5590PythonSpring2018/blob/master/Lab3DL%20(2).zip)
+
+<br>
 <b>Objective:</b> 1.	Use the same model to perform CNN, RNN, and LSTM and compare the results. Which model worked the best for your dataset?
 <br>
 
@@ -97,7 +101,7 @@ This is not an easy choice because of the high loss on the CNN model. If I had t
 <br>
 
 
-Code link: [Python Code](https://github.com/emt2017/CS5590PythonSpring2018/blob/master/Lab2DL)
+Code link: [Python Code](https://github.com/emt2017/CS5590PythonSpring2018/blob/master/Lab3DL%20(2).zip)
 <br>
 <b>Code that was run:</b>
 train.py
