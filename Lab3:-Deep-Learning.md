@@ -538,4 +538,5 @@ def batch_iter(data, batch_size, num_epochs, shuffle=True):
 ## References
 
 [1] Lesson4SourceCode
+<br>
 [2] Lesson5SourceCode
